@@ -16,7 +16,7 @@ Source: Drive folder "Ny Logo 2026" (owner terazzen@gmail.com), five JPGs: `Tera
 - Always use the supplied files. Never redraw, recolour, stretch or retype the logo. Keep clear space of at least the height of the "T" around it.
 - On deep blue `#064267` use the white version. On white or sky use the navy or mid-blue version.
 - The logo files are JPG only (no SVG yet). Ask the owner for an SVG or PNG with transparent background before using it large or on photos.
-- The logo's own serif is a different face from Fraunces (guess: a classic Roman or Caslon type, not identified). Rule: the logo stays as drawn; Fraunces and Nunito Sans remain the fonts for headlines and text, so the page feels related but not copied.
+- The logo's own serif could not be matched to an exact font. STIX Two Text SemiBold is the chosen stand-in (section 3). The logo itself always stays as drawn.
 
 ## 2. Colours (the look of the posts)
 Light Greek blue and white, with one warm accent. The three "logo" colours below come from the Ny Logo 2026 files (measured from the JPGs, so approximate to one or two steps) and are the official brand colours.
@@ -47,11 +47,13 @@ Rules
 - Add a very light paper grain over flat colour fills (about 40 % opacity noise). It makes the flat shapes feel printed.
 
 ## 3. Fonts
-- **Headlines: Fraunces**, weight 600 (500 on the website), Google Fonts. Italic is allowed in exactly one place: see section 4.
-- **Everything else: Nunito Sans**, weights 400, 700, 800.
-- Small labels: Nunito Sans 800, UPPERCASE, letter-spacing 0.16em (posts) or 0.12em (website).
-- Optional handwriting (Caveat 600) only for tiny notes inside a drawing. Not for headlines.
-- Load: `https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Nunito+Sans:wght@400;700;800&display=swap`
+Decided 22 Dec 2026 (Alex), to match the logo. All free on Google Fonts.
+- **Headlines and the name: STIX Two Text**, weight 600 (SemiBold). Closest free match to the logo lettering (the logo's own letters are not an identifiable font). Italic 600 for the one leaning phrase, see section 4.
+- **Everything else: Montserrat**, weights 400, 600, 700. Near match for the logo's "RESTAURANG · PIZZA · BAR" line.
+- Small labels: Montserrat 700, UPPERCASE, letter-spacing 0.12em.
+- When the name is typed instead of using the logo file: "TERAZZEN" in capitals, STIX Two Text 600, letter-spacing 0.03em.
+- Load: `https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;600;700&display=swap`
+- The 35 summer posts in `/sommarbilder/` were made earlier in Fraunces + Nunito Sans. They stay as they are; new posts use the fonts above.
 
 ## 4. Headlines: one italic phrase
 - Every headline has exactly **one** italic phrase, the human bit. Never two, never a fully italic headline.
@@ -65,7 +67,7 @@ Posts are 1080 x 1350 px (4:5).
 - Headline: 96 to 128 px (60 px for long lines). Max 3 lines, centred, side margins 70 px.
 - Label above or below: 26 px, uppercase.
 - Body text on posts: 34 to 44 px. Keep it to one short line.
-- Website scale (px): text 15 / 17 / 20 / 22 / 24 / 28, headings `clamp(32px, 4vw, 48px)`, main title `clamp(44px, 6.4vw, 84px)`. Corners 12 px (buttons) and 20 px (cards). Stay on these steps; do not invent in-between sizes.
+- Website scale (px): text 15 / 16 / 20 / 22 / 24 / 28, headings `clamp(32px, 4vw, 48px)`, main title `clamp(44px, 6.4vw, 84px)`. Corners 12 px (buttons) and 20 px (cards). Stay on these steps; do not invent in-between sizes.
 
 ## 6. Illustration style (posts)
 - Flat vector scenes, drawn in code (SVG). No photos on posts, no AI-photo look, no gradients except the sky and the water layers.
@@ -96,7 +98,7 @@ Posts are 1080 x 1350 px (4:5).
 ## 9. Website
 Decided 22 Dec 2026 (Alex): the logo's deep blue is the background colour for the web page. The site now uses `#064267` for the hero, pizza section and other dark blocks (it was navy `#1B2B45`), with `#043450` and `#032C43` as darker shades for the sea and silhouettes in the sunset drawing, and `#2A6283` for lighter blue lines.
 Unchanged for now: cream page background `#F7EFE4`, cards `#FFFBF5`, text browns, link colour `#8F3A17`, and the yellow `#F6B55C` on buttons and small accents. Yellow next to blue can read as the Swedish flag (Alex's rule in section 2), so a coral or white button instead is the likely next step; ask before changing.
-Fonts on the site: Fraunces + Nunito Sans (section 3). The header currently shows "Terazzen" as plain Fraunces text; replace it with the real logo file as soon as a transparent PNG or SVG exists.
+Fonts on the site: STIX Two Text + Montserrat (section 3). The header currently shows "TERAZZEN" as typed text; replace it with the real logo file as soon as a transparent PNG or SVG exists.
 
 ## 10. Where the files are
 - Finished posts: `/sommarbilder/` in this repo (35 JPGs, Swedish captions, copy and download buttons). Not linked from the site, noindex.
