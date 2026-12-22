@@ -10,8 +10,16 @@ Source: the 35 social graphics kept in `/sommarbilder/` (22 Dec 2026) and the li
 - Language: Swedish. Warm, plain, short sentences. Greek words only as a smile ("Yamas", "Kalimera", "Kalispera", "Kalós órisate"), never as decoration.
 - Always spell the name **Terazzen**. Plain text only: there is no logo. Never invent one.
 
+## 1b. Logo (Ny Logo 2026)
+Source: Drive folder "Ny Logo 2026" (owner terazzen@gmail.com), five JPGs: `Terazzen-Blå-Vitt text-` (white on deep blue), `Terazzen-VittBlå text-` (mid blue on white), `Terazzen-Vitt-Mörkblå text-` (dark navy on white), `Terazzen-Rund-` (round badge, navy ring on white), plus small `images` and `nedladdning` files.
+- Mark: two seagulls above the word **TERAZZEN** in a classic serif, all caps, with the line **RESTAURANG · PIZZA · BAR** under it in a clean sans, all caps, wide letter-spacing. The round badge is the same inside a thin ring.
+- Always use the supplied files. Never redraw, recolour, stretch or retype the logo. Keep clear space of at least the height of the "T" around it.
+- On deep blue `#064267` use the white version. On white or sky use the navy or mid-blue version.
+- The logo files are JPG only (no SVG yet). Ask the owner for an SVG or PNG with transparent background before using it large or on photos.
+- The logo's own serif is a different face from Fraunces (guess: a classic Roman or Caslon type, not identified). Rule: the logo stays as drawn; Fraunces and Nunito Sans remain the fonts for headlines and text, so the page feels related but not copied.
+
 ## 2. Colours (the look of the posts)
-Light Greek blue and white, with one warm accent.
+Light Greek blue and white, with one warm accent. The three "logo" colours below come from the Ny Logo 2026 files (measured from the JPGs, so approximate to one or two steps) and are the official brand colours.
 
 | Role | Name | Hex |
 |---|---|---|
@@ -27,6 +35,9 @@ Light Greek blue and white, with one warm accent.
 | Accent strong (tomato, sauce) | Tomato | `#D8432F` |
 | Olive leaf | Olive | `#B9D78A` / `#DCEBC0` |
 | Sand / jetty | Sand | `#EADFC8` |
+| **Logo background, dark sections of the website** | Logo blue | `#064267` |
+| Logo mid blue (small accents, lines) | Logo mid | `#4287AB` |
+| Logo navy (text on white) | Logo navy | `#142644` |
 
 Rules
 - Blue and white do about 85 % of the work. Coral is the only warm accent, used on a few small things (a roof, a sail, one word).
@@ -82,21 +93,10 @@ Posts are 1080 x 1350 px (4:5).
 - Do not use em dashes in running text. Use a full stop or a comma.
 - Do not stack more than one moving thing on a page. Everything that moves stops for people who prefer reduced motion.
 
-## 9. Website today vs. posts (decision needed)
-The live site (`index.html`, direction "Kvällssol") was built before the posts and uses a different, warmer palette:
-
-| Role | Site hex |
-|---|---|
-| Hero background navy | `#1B2B45` |
-| Sunset yellow / buttons | `#F6B55C` |
-| Page background cream | `#F7EFE4` |
-| Cards | `#FFFBF5` |
-| Body text | `#2A2320`, `#4A403A`, `#5E534B` |
-| Link and label brown-orange | `#8F3A17` |
-| Dashed lines | `#D9C7AE` |
-
-Same fonts (Fraunces + Nunito Sans) and same one-italic-phrase rule. The navy and yellow part is exactly what Alex said looks like the Swedish flag.
-**Until the owner decides: new posts, menus and print follow sections 2 to 7. The website keeps its current colours and is not recoloured without a go.** When the website is updated to the Greek palette: hero `#1E6FB8` with sky and waves, buttons white on blue or coral, cream sections become `#E6F3FB`, link colour `#0D4A8F`.
+## 9. Website
+Decided 22 Dec 2026 (Alex): the logo's deep blue is the background colour for the web page. The site now uses `#064267` for the hero, pizza section and other dark blocks (it was navy `#1B2B45`), with `#043450` and `#032C43` as darker shades for the sea and silhouettes in the sunset drawing, and `#2A6283` for lighter blue lines.
+Unchanged for now: cream page background `#F7EFE4`, cards `#FFFBF5`, text browns, link colour `#8F3A17`, and the yellow `#F6B55C` on buttons and small accents. Yellow next to blue can read as the Swedish flag (Alex's rule in section 2), so a coral or white button instead is the likely next step; ask before changing.
+Fonts on the site: Fraunces + Nunito Sans (section 3). The header currently shows "Terazzen" as plain Fraunces text; replace it with the real logo file as soon as a transparent PNG or SVG exists.
 
 ## 10. Where the files are
 - Finished posts: `/sommarbilder/` in this repo (35 JPGs, Swedish captions, copy and download buttons). Not linked from the site, noindex.
