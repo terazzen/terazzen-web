@@ -15,7 +15,7 @@ Source: Drive folder "Ny Logo 2026" (owner terazzen@gmail.com), five JPGs: `Tera
 - Mark: two seagulls above the word **TERAZZEN** in a classic serif, all caps, with the line **RESTAURANG · PIZZA · BAR** under it in a clean sans, all caps, wide letter-spacing. The round badge is the same inside a thin ring.
 - Always use the supplied files. Never redraw, recolour, stretch or retype the logo. Keep clear space of at least the height of the "T" around it.
 - On deep blue `#064267` use the white version. On white or sky use the navy or mid-blue version.
-- The logo files are JPG only (no SVG yet). Ask the owner for an SVG or PNG with transparent background before using it large or on photos.
+- In this repo: `logo-terazzen-light.png` (cream `#FBF3E7`, transparent, for blue backgrounds; used top left on the site) and `logo-terazzen-blue.png` (deep blue `#064267`, transparent, for light backgrounds). Both 640 px wide, made from the Drive JPG. For print or anything larger, ask the owner for an SVG.
 - The logo's own serif could not be matched to an exact font. STIX Two Text SemiBold is the chosen stand-in (section 3). The logo itself always stays as drawn.
 
 ## 2. Colours (the look of the posts)
@@ -98,7 +98,7 @@ Posts are 1080 x 1350 px (4:5).
 ## 9. Website
 Decided 22 Dec 2026 (Alex): the logo's deep blue is the background colour for the web page. The site now uses `#064267` for the hero, pizza section and other dark blocks (it was navy `#1B2B45`), with `#043450` and `#032C43` as darker shades for the sea and silhouettes in the sunset drawing, and `#2A6283` for lighter blue lines.
 Unchanged for now: cream page background `#F7EFE4`, cards `#FFFBF5`, text browns, link colour `#8F3A17`, and the yellow `#F6B55C` on buttons and small accents. Yellow next to blue can read as the Swedish flag (Alex's rule in section 2), so a coral or white button instead is the likely next step; ask before changing.
-Fonts on the site: STIX Two Text + Montserrat (section 3). The header currently shows "TERAZZEN" as typed text; replace it with the real logo file as soon as a transparent PNG or SVG exists.
+Fonts on the site: STIX Two Text + Montserrat (section 3). The header shows the real logo (`logo-terazzen-light.png`, 88 px high) top left, linking to the top of the page.
 
 ## 10. Where the files are
 - Finished posts: `/sommarbilder/` in this repo (35 JPGs, Swedish captions, copy and download buttons). Not linked from the site, noindex.
