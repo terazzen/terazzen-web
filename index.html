@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terazzen i Byxelkrok · Grekiska smaker vid hamnen</title>
 <meta name="description" content="Grekisk restaurang i Byxelkroks hamn på Öland. Grillat, pizza och rätter från havet med utsikt över Kalmarsund.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Terazzen">
+<meta name="theme-color" content="#064267">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F7EFE4}
 a{color:#8F3A17}a:hover{color:#064267}
 .b-btn:hover{background:#FFD08A !important}
+#spara{display:none}
+@media (hover:none) and (pointer:coarse){#spara{display:block}}
+@media (display-mode:standalone){#spara{display:none}}
+#spara-steg:focus{outline:none}
 </style>
 </head>
 <body>
@@ -230,6 +239,33 @@ a{color:#8F3A17}a:hover{color:#064267}
 </div>
 </section>
 
+<section id="spara" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 80px">
+<div style="background: #FFFBF5; border-radius: 20px; box-shadow: 0 10px 30px rgba(27,43,69,0.14); padding: 28px 32px">
+<h2 style="margin: 0 0 8px; font-family: 'STIX Two Text', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15">Ha Terazzen <em>nära till hands</em></h2>
+<p style="margin: 0 0 20px; color: #4A403A">Lägg oss som en ikon på mobilen. Då hittar du menyn och öppettiderna med ett tryck.</p>
+<button id="spara-knapp" type="button" aria-expanded="false" aria-controls="spara-steg" style="background: #064267; color: #FBF3E7; border: 0; padding: 15px 28px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer">Spara på mobilen</button>
+<div id="spara-steg" tabindex="-1" hidden style="margin-top: 20px; color: #4A403A">
+<div id="steg-iphone">
+<strong>iPhone (Safari)</strong>
+<ol style="margin: 4px 0 16px; padding-left: 22px">
+<li>Tryck på dela-knappen, rutan med en pil uppåt. Ser du den inte, tryck på de tre prickarna först.</li>
+<li>Välj "Lägg till på hemskärmen". Ser du inte valet, bläddra ner eller tryck på "Visa mer".</li>
+<li>Tryck på "Lägg till".</li>
+</ol>
+</div>
+<div id="steg-android">
+<strong>Android (Chrome)</strong>
+<ol style="margin: 4px 0 16px; padding-left: 22px">
+<li>Tryck på de tre prickarna uppe till höger.</li>
+<li>Välj "Lägg till på startskärmen".</li>
+<li>Bekräfta med "Installera" eller "Lägg till".</li>
+</ol>
+</div>
+<p style="margin: 0; font-size: 15px">Kom du hit från Facebook eller Instagram? Öppna sidan i Safari eller Chrome först.</p>
+</div>
+</div>
+</section>
+
 <footer style="border-top: 1px solid #D9C7AE">
 <div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 15px; color: #5E534B">
 <span>© 2027 Terazzen, Byxelkrok. Grekisk gästfrihet på Öland.</span>
@@ -237,5 +273,38 @@ a{color:#8F3A17}a:hover{color:#064267}
 </div>
 </footer>
 </div>
+<script>
+(function () {
+  var section = document.getElementById('spara');
+  var button = document.getElementById('spara-knapp');
+  var steps = document.getElementById('spara-steg');
+  var installPrompt = null;
+
+  // iPhone and Android each see only their own steps; anything else sees both.
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) document.getElementById('steg-android').hidden = true;
+  else if (/Android/.test(ua)) document.getElementById('steg-iphone').hidden = true;
+
+  // Chrome on Android offers its own install dialog. iPhone has none, so it gets the steps.
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener('appinstalled', function () {
+    section.style.display = 'none';
+  });
+
+  button.addEventListener('click', function () {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt = null; // can only be used once
+      return;
+    }
+    steps.hidden = !steps.hidden;
+    button.setAttribute('aria-expanded', String(!steps.hidden));
+    if (!steps.hidden) steps.focus();
+  });
+})();
+</script>
 </body>
 </html>
