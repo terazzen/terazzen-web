@@ -16,9 +16,6 @@
 body{margin:0;background:#F7EFE4}
 a{color:#8F3A17}a:hover{color:#064267}
 .b-btn:hover{background:#FFD08A !important}
-#spara{display:none}
-@media (hover:none) and (pointer:coarse){#spara{display:block}}
-@media (display-mode:standalone){#spara{display:none}}
 #spara-steg:focus{outline:none}
 </style>
 </head>
@@ -245,6 +242,9 @@ a{color:#8F3A17}a:hover{color:#064267}
 <p style="margin: 0 0 20px; color: #4A403A">Lägg oss som en ikon på mobilen. Då hittar du menyn och öppettiderna med ett tryck.</p>
 <button id="spara-knapp" type="button" aria-expanded="false" aria-controls="spara-steg" style="background: #064267; color: #FBF3E7; border: 0; padding: 15px 28px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer">Spara på mobilen</button>
 <div id="spara-steg" tabindex="-1" hidden style="margin-top: 20px; color: #4A403A">
+<p id="steg-sparad" hidden style="margin: 0">Du har redan Terazzen på mobilen. Välkommen tillbaka!</p>
+<div id="steg-alla">
+<p id="steg-dator" hidden style="margin: 0 0 16px">Öppna <strong>terazzen.se</strong> i mobilen och gör så här:</p>
 <div id="steg-iphone">
 <strong>iPhone (Safari)</strong>
 <ol style="margin: 4px 0 16px; padding-left: 22px">
@@ -264,6 +264,7 @@ a{color:#8F3A17}a:hover{color:#064267}
 <p style="margin: 0; font-size: 15px">Kom du hit från Facebook eller Instagram? Öppna sidan i Safari eller Chrome först.</p>
 </div>
 </div>
+</div>
 </section>
 
 <footer style="border-top: 1px solid #D9C7AE">
@@ -275,23 +276,29 @@ a{color:#8F3A17}a:hover{color:#064267}
 </div>
 <script>
 (function () {
-  var section = document.getElementById('spara');
   var button = document.getElementById('spara-knapp');
   var steps = document.getElementById('spara-steg');
   var installPrompt = null;
 
-  // iPhone and Android each see only their own steps; anything else sees both.
+  // iPhone and Android each see only their own steps; a computer sees both.
   var ua = navigator.userAgent;
+  var isAndroid = /Android/.test(ua);
   if (/iPhone|iPad|iPod/.test(ua)) document.getElementById('steg-android').hidden = true;
-  else if (/Android/.test(ua)) document.getElementById('steg-iphone').hidden = true;
+  else if (isAndroid) document.getElementById('steg-iphone').hidden = true;
+  else document.getElementById('steg-dator').hidden = false;
+
+  // Already opened from the saved icon: the button stays, but there is nothing left to do.
+  if (matchMedia('(display-mode: standalone)').matches) {
+    document.getElementById('steg-alla').hidden = true;
+    document.getElementById('steg-sparad').hidden = false;
+  }
 
   // Chrome on Android offers its own install dialog. iPhone has none, so it gets the steps.
+  // On a computer the dialog would install the site there, not on the phone, so it is not used.
   window.addEventListener('beforeinstallprompt', function (event) {
+    if (!isAndroid) return;
     event.preventDefault();
     installPrompt = event;
-  });
-  window.addEventListener('appinstalled', function () {
-    section.style.display = 'none';
   });
 
   button.addEventListener('click', function () {
